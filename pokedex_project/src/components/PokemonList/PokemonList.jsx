@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import axios from 'axios'
 import Pokemon from '../Pokemon/Pokemon';
+import PokemonDetails from '../PokemonDetails/PokemonDetails';
 const PokemonList = () => {
     const [pokemonList, setPokemonList] = useState([]);
     const [isLoading,setIsLoading] =useState(true)
@@ -52,14 +53,14 @@ const PokemonList = () => {
           <div className='p-2 text-3xl font-semibold text-black'>PokemonList</div>
           <div className=' w-full flex flex-wrap justify-center'>   
            {(isLoading)? 'Loading...':
-            pokemonList.map((p)=><Pokemon name={p.name} image={p.image} key={p.id} className='h-2xl w-2xl bg-red-600 ' />)}
+            pokemonList.map((p)=><Pokemon name={p.name} image={p.image} key={p.id} id={p.id} className='h-2xl w-2xl bg-red-600 ' />)}
           </div>
           <div className='flex justify-center gap-5 my-2'>
             <button className='bg-amber-700 p-2 rounded w-30 cursor-pointer' disabled={prevUrl== null} onClick={()=>setPokeydexUrl(prevUrl)}>Previous</button>
             <button className='bg-amber-700 p-2 rounded w-30 cursor-pointer' disabled={nextUrl== null} onClick={()=>setPokeydexUrl(nextUrl)}>Next</button>
           </div>
           
-
+            {/* <PokemonDetails/> */}
         </div>
     </>
   )
